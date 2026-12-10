@@ -1,3 +1,17 @@
+export class NetworkError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "NetworkError";
+  }
+}
+
+export class DataError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "DataError";
+  }
+}
+
 export const fetchProductCatalog = (): Promise<
   { id: number; name: string; price: number }[]
 > => {
@@ -9,7 +23,7 @@ export const fetchProductCatalog = (): Promise<
           { id: 2, name: "Headphones", price: 200 },
         ]);
       } else {
-        reject("Failed to fetch product catalog");
+        reject(new NetworkError("Failed to fetch product catalog"));
       }
     }, 1000);
   });
@@ -63,7 +77,7 @@ export const fetchSalesReport = (): Promise<SalesReport> => {
           averagePrice: 200,
         });
       } else {
-        reject("Failed to fetch sales report");
+        reject(new DataError("Failed to fetch sales report"));
       }
     }, 1000);
   });

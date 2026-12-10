@@ -2,6 +2,8 @@ import {
   fetchProductCatalog,
   fetchProductReviews,
   fetchSalesReport,
+  NetworkError,
+  DataError,
 } from "./apiSimulator";
 
 fetchProductCatalog()
@@ -24,8 +26,14 @@ fetchProductCatalog()
     console.log("Sales Report:", salesReport);
   })
   .catch((error) => {
-    console.error("Error:", error);
-  })
+  if (error instanceof NetworkError) {
+    console.error("Network Error:", error.message);
+  } else if (error instanceof DataError) {
+    console.error("Data Error:", error.message);
+  } else {
+    console.error("Unknown Error:", error);
+  }
+})
   .finally(() => {
     console.log("All API calls have been attempted.");
   });
