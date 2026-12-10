@@ -1,4 +1,4 @@
-const fetchProductCatalog = (): Promise<
+export const fetchProductCatalog = (): Promise<
   { id: number; name: string; price: number }[]
 > => {
   return new Promise((resolve, reject) => {
@@ -22,7 +22,7 @@ interface Review {
   comment: string;
 }
 
-const fetchProductReviews = (productId: number): Promise<Review[]> => {
+export const fetchProductReviews = (productId: number): Promise<Review[]> => {
   return new Promise((resolve, reject) => {
     setTimeout(() => {
       if (Math.random() < 0.8) {
@@ -53,7 +53,7 @@ interface SalesReport {
   averagePrice: number;
 }
 
-const fetchSalesReport = (): Promise<SalesReport> => {
+export const fetchSalesReport = (): Promise<SalesReport> => {
   return new Promise((resolve, reject) => {
     setTimeout(() => {
       if (Math.random() < 0.8) {
@@ -69,9 +69,5 @@ const fetchSalesReport = (): Promise<SalesReport> => {
   });
 };
 
-export = {
-  fetchProductCatalog,
-  fetchProductReviews,
-  fetchSalesReport,
-};
+
 
