@@ -38,6 +38,19 @@ interface Review {
 
 export const fetchProductReviews = (productId: number): Promise<Review[]> => {
   return new Promise((resolve, reject) => {
+    if (
+      typeof productId !== "number" ||
+      productId <= 0 ||
+      Number.isNaN(productId)
+    ) {
+      reject(
+        new DataError(
+          `Invalid product ID: ${productId}. Expected a positive number.`,
+        ),
+      );
+      return;
+    }
+
     setTimeout(() => {
       if (Math.random() < 0.8) {
         resolve([
@@ -55,7 +68,9 @@ export const fetchProductReviews = (productId: number): Promise<Review[]> => {
           },
         ]);
       } else {
-        reject(`Failed to fetch reviews for product ${productId}`);
+        reject(
+          new NetworkError(`Failed to fetch reviews for product ${productId}.`),
+        );
       }
     }, 1500);
   });
@@ -77,11 +92,8 @@ export const fetchSalesReport = (): Promise<SalesReport> => {
           averagePrice: 200,
         });
       } else {
-        reject(new DataError("Failed to fetch sales report"));
+        reject(new NetworkError("Failed to fetch sales report"));
       }
     }, 1000);
   });
 };
-
-
-
